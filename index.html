@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Better Man">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Becoming a Better Man</title>
+<style>
+:root{--bg:#f4f2ec;--card:#fff;--ink:#1d2924;--muted:#68756e;--green:#244b3b;--line:#e4e6df;--gold:#c49a55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+header{background:#172b24;color:#fff;padding:calc(22px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 24px 24px}
+.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#c9d8ce;font-weight:700}
+h1{font-size:27px;line-height:1.1;margin:8px 0}header p{color:#d5dfd8;margin:6px 0 18px;font-size:14px}
+.progress{height:8px;background:#43564c;border-radius:9px;overflow:hidden}.progress>div{height:100%;background:#d4b476;width:0;transition:.2s}
+.meta{display:flex;justify-content:space-between;color:#d5dfd8;font-size:12px;margin-top:8px}
+main{max-width:720px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 2px 10px #172b2408}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.small{font-size:12px}.pill{background:#e8eee9;color:#315541;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:700}
+h2{font-size:20px;margin:8px 0}h3{font-size:14px;margin:0 0 8px;color:var(--green)}
+p{line-height:1.5;margin:8px 0}.daynav{display:flex;gap:8px;align-items:center}.daynav button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:20px}
+button{cursor:pointer;font:inherit}.primary{background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px 16px;font-weight:650;width:100%}.secondary{background:#edf1ed;color:var(--green);border:0;border-radius:12px;padding:11px 14px;font-weight:650}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:21px;height:21px;accent-color:var(--green);margin-top:1px;flex-shrink:0}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;resize:vertical;background:#fff;color:var(--ink)}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:4}
+.tabs button{border:0;background:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 12px}.tabs button.active{color:var(--green);font-weight:700}.tabs b{font-size:20px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.calday{border:1px solid var(--line);border-radius:10px;aspect-ratio:1;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:12px}.calday.done{background:#e5efe8;border-color:#9eb8a5;color:#244b3b}.calday.today{outline:2px solid var(--gold)}
+.hidden{display:none!important}.quote{border-left:3px solid var(--gold);padding-left:12px;color:#53645a;font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">30-day formation plan</div>
+ <h1>Becoming a Better Man</h1>
+ <p>Faith · Character · Marriage · Fatherhood</p>
+ <div class="progress"><div id="overallBar"></div></div>
+ <div class="meta"><span id="progressText">0 of 30 days completed</span><span>Dec 19 – Jan 17</span></div>
+</header>
+<main>
+<section id="todayView">
+ <div class="row" style="margin:4px 2px 12px">
+  <div><div class="eyebrow" style="color:var(--muted)">Your daily practice</div><div class="small muted" id="phase">Phase 1 · Understand yourself</div></div>
+  <div class="daynav"><button id="prev" aria-label="Previous day">‹</button><button id="next" aria-label="Next day">›</button></div>
+ </div>
+ <div class="card">
+  <div class="row"><span class="pill" id="dayLabel">DAY 1 OF 30</span><span class="small muted" id="dateLabel">December 19</span></div>
+  <h2 id="dayTitle"></h2><div class="quote" id="scripture"></div>
+  <h3 style="margin-top:18px">READ & REFLECT</h3><p id="lesson"></p>
+  <h3 style="margin-top:18px">TODAY'S ACTION</h3><p id="action"></p>
+ </div>
+ <div class="card">
+  <h3>Daily non-negotiables</h3>
+  <div id="habits"></div>
+ </div>
+ <div class="card">
+  <h3>Evening reflection</h3><p id="reflection"></p>
+  <textarea id="journal" placeholder="Write honestly. Your entries stay on this device."></textarea>
+  <div class="row" style="margin-top:10px"><span class="small muted" id="saveStatus">Saved on this device</span><button class="secondary" id="saveJournal">Save reflection</button></div>
+ </div>
+ <button class="primary" id="completeDay">Mark today's lesson complete</button>
+ <p class="small muted" style="text-align:center">Completion is about showing up, not being perfect. You can revisit any day.</p>
+</section>
+<section id="progressView" class="hidden">
+ <div class="card"><h2>Your 30-day progress</h2><p class="muted">A completed day means you worked through its lesson and action. It doesn't mean you did everything perfectly.</p><div class="calendar" id="calendar"></div></div>
+ <div class="card"><h3>Daily habits today</h3><div id="habitSummary" class="muted small"></div></div>
+</section>
+<section id="guideView" class="hidden">
+ <div class="card"><h2>Your daily standard</h2>
+ <p>Emotional maturity isn't never feeling angry or overwhelmed. It's learning to experience strong emotions without making the people you love feel unsafe.</p>
+ <div class="quote">Pause. Name what you feel. Choose a respectful response. Return to the conversation. Repair harm when you cause it.</div>
+ </div>
+ <div class="card"><h3>When you feel triggered</h3>
+ <ol style="padding-left:20px;line-height:1.6"><li>Notice your physical warning signs.</li><li>Pause before speaking.</li><li>Name the emotion and what may be underneath it.</li><li>If needed, take a short break and say when you'll return.</li><li>Come back and finish the conversation calmly.</li><li>If you hurt someone, apologize without excuses and change the behavior.</li></ol>
+ </div>
+ <div class="card"><h3>Important reminder</h3><p>Your family doesn't owe you immediate trust or praise for changing. Trust is rebuilt through consistent behavior. If anger involves intimidation, threats, or physical aggression, prioritize your family's safety and seek qualified professional help.</p></div>
+ <div class="card"><h3>Weekly rhythm</h3><p>Church and rest · Marriage connection · One-on-one time with each child · Family devotional · Family meeting · Time with a trusted Christian man.</p></div>
+</section>
+</main>
+<nav class="tabs">
+ <button class="active" data-tab="todayView"><b>☀</b>Today</button>
+ <button data-tab="progressView"><b>▦</b>Progress</button>
+ <button data-tab="guideView"><b>♡</b>My guide</button>
+</nav>
+<footer>Your progress and journal are stored locally on this device. Export or back up your data regularly.</footer>
+<script src="plan.js"></script>
+<script>
+const KEY='better-man-tracker-v1';
+const habits=['I spent time with God.','I practiced emotional regulation.','I gave my wife intentional attention.','I connected with my children.','I reflected on my behavior.'];
+let state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+state.days=state.days||{};state.habits=state.habits||{};state.journals=state.journals||{};
+let selected=Math.min(30,Math.max(1,state.selected||1));
+function save(){state.selected=selected;localStorage.setItem(KEY,JSON.stringify(state));render()}
+function dateFor(n){let d=new Date(2026,11,19);d.setDate(d.getDate()+n-1);return d.toLocaleDateString(undefined,{month:'long',day:'numeric'})}
+function phaseFor(n){return n<=7?'Phase 1 · Understand yourself':n<=14?'Phase 2 · Develop emotional control':n<=21?'Phase 3 · Become emotionally safe':'Phase 4 · Lead through love'}
+function render(){
+ const d=PLAN[selected-1],done=Object.values(state.days).filter(Boolean).length;
+ document.getElementById('overallBar').style.width=(done/30*100)+'%';document.getElementById('progressText').textContent=done+' of 30 days completed';
+ document.getElementById('dayLabel').textContent='DAY '+selected+' OF 30';document.getElementById('dateLabel').textContent=dateFor(selected);document.getElementById('phase').textContent=phaseFor(selected);
+ document.getElementById('dayTitle').textContent=d.title;document.getElementById('scripture').textContent=d.scripture;document.getElementById('lesson').textContent=d.lesson;document.getElementById('action').textContent=d.action;document.getElementById('reflection').textContent=d.reflection;
+ document.getElementById('journal').value=state.journals[selected]||'';
+ document.getElementById('habits').innerHTML=habits.map((h,i)=>`<label class="task"><input type="checkbox" data-habit="${i}" ${state.habits[selected]?.[i]?'checked':''}><span>${h}</span></label>`).join('');
+ document.getElementById('completeDay').textContent=state.days[selected]?'Completed ✓ — tap to mark incomplete':'Mark this day complete';
+ document.getElementById('calendar').innerHTML=PLAN.map((x,i)=>`<button class="calday ${state.days[i+1]?'done':''} ${selected===i+1?'today':''}" data-day="${i+1}"><strong>${i+1}</strong><span>${state.days[i+1]?'✓':' '}</span></button>`).join('');
+ let h=state.habits[selected]||{};document.getElementById('habitSummary').textContent=habits.filter((x,i)=>h[i]).length+' of 5 daily habits checked off for this day.';
+}
+document.getElementById('prev').onclick=()=>{selected=Math.max(1,selected-1);save()};
+document.getElementById('next').onclick=()=>{selected=Math.min(30,selected+1);save()};
+document.getElementById('completeDay').onclick=()=>{state.days[selected]=!state.days[selected];save()};
+document.getElementById('saveJournal').onclick=()=>{state.journals[selected]=document.getElementById('journal').value;localStorage.setItem(KEY,JSON.stringify(state));document.getElementById('saveStatus').textContent='Saved just now'};
+document.getElementById('habits').addEventListener('change',e=>{if(e.target.dataset.habit!==undefined){state.habits[selected]=state.habits[selected]||{};state.habits[selected][e.target.dataset.habit]=e.target.checked;localStorage.setItem(KEY,JSON.stringify(state));render()}});
+document.getElementById('calendar').addEventListener('click',e=>{let b=e.target.closest('[data-day]');if(b){selected=Number(b.dataset.day);showTab('todayView');save()}});
+function showTab(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
